@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>送给晶钦的小网页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-appearance: none;
+        }
+
+        body {
+            width: 100vw;
+            min-height: 100vh;
+            height: 100vh;
+            background-image: url("https://haowallpaper.com/link/common/file/previewFileImg/17933581513444736");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #testcenter {
+            width: 90%;
+            max-width: 320px;
+            background-color: rgba(226, 226, 226, 0.85);
+            border-radius: 20px;
+            border: 2px solid #E30985;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .main input {
+            width: 100%;
+            height: 45px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            margin-top: 12px;
+            border-radius: 8px;
+            padding: 0 15px;
+            background: #fff;
+        }
+
+        .main input:hover {
+            background-color: aliceblue;
+            box-shadow: 2px 2px 5px #333;
+        }
+
+        .main button {
+            width: 120px;
+            height: 45px;
+            border: none;
+            border-radius: 25px;
+            font-size: 20px;
+            color: #FAFAFA;
+            background-color: #8FCCF0;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            cursor: pointer;
+            -webkit-appearance: none;
+        }
+
+        .main button:hover {
+            box-shadow: 2px 2px 5px #333;
+        }
+
+        #down {
+            width: 90%;
+            max-width: 700px;
+            text-align: center;
+            margin-top: 50px;
+            font-size: 18px;
+            font-family: "楷体", "KaiTi", serif;
+            color: #333;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        @media screen and (min-width: 768px) {
+            body {
+                margin-top: 250px;
+                justify-content: flex-start;
+            }
+            #testcenter {
+                width: 350px;
+                max-width: 350px;
+            }
+            #down {
+                margin-top: 280px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="testcenter">
+        <div class="header">
+            <h1>你好，小晶</h1>
+        </div>
+        <div class="main">
+            <form onsubmit="yanzheng(event)">
+                <input type="text" id="name" placeholder="请输入用户名">
+                <br>
+                <input type="password" id="pass" placeholder="请输入生日">
+                <br>
+                <button type="submit" id="submitBtn">L O V E</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="down">有时候我词不达意，但我真的很开心生活有你。</div>
+
+    <!-- 修复：补全闭合的audio标签 -->
+	<audio id="bgm" loop playsinline> </audio>
+
+    <script>
+        // 登录锁定逻辑
+        var isLock = false;
+        var lockTime = 5;
+
+        function yanzheng(event) {
+            event.preventDefault();
+            if (isLock) {
+                alert("请等待" + lockTime + "秒后再试！");
+                return;
+            }
+
+            var name = document.getElementById('name').value.trim();
+            var pass = document.getElementById('pass').value.trim();
+            var btn = document.getElementById('submitBtn');
+
+            if (name === "" || pass === "") {
+                alert("不准空填！");
+                lockFunc();
+                return;
+            }
+            if (name !== '宋晶钦') {
+                alert("名字不对哦，请填写正确名字！");
+                lockFunc();
+                return;
+            }
+            if (pass !== "0907") {
+                alert("生日不对哦，请填写正确生日！");
+                lockFunc();
+                return;
+            }
+
+            var tip = document.createElement('div');
+            tip.innerText = "欢迎公主!";
+            tip.style.cssText = "position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#333;color:#fff;padding:12px 24px;border-radius:6px;z-index:9999;";
+            document.body.appendChild(tip);
+
+            setTimeout(function(){
+                tip.remove();
+                window.location.href = "1.html";
+            },1500);
+        }
+
+        function lockFunc(){
+            var btn = document.getElementById('submitBtn');
+            isLock = true;
+            btn.disabled = true;
+            btn.innerText = lockTime + "s";
+
+            var timer = setInterval(function(){
+                lockTime--;
+                if(lockTime <= 0){
+                    clearInterval(timer);
+                    isLock = false;
+                    lockTime = 5;
+                    btn.disabled = false;
+                    btn.innerText = "L O V E";
+                }else{
+                    btn.innerText = lockTime + "s";
+                }
+            },1000);
+        }
+
+        // ====================== 背景音乐音量档位调节 ======================
+        // 音量档位：0静音 | 0.05极小 | 0.1小声(默认) | 0.2适中 | 0.3偏大 | 0.5很大 | 1最大
+        var BGM_VOLUME_LEVEL = 0.5; // 改这里数字就能调音量
+        // =================================================================
+
+        var bgm = document.getElementById('bgm');
+        if (navigator.userAgent.indexOf("Dreamweaver") === -1) {
+            bgm.src = 'https://music.163.com/song/media/outer/url?id=3313277682.mp3';
+            bgm.volume = BGM_VOLUME_LEVEL;
+
+            function playMusic() {
+                bgm.play().catch(function(){});
+            }
+            document.addEventListener('click', playMusic);
+            document.addEventListener('touchstart', playMusic);
+        }
+    </script>
+</body>
+</html>
